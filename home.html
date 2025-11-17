@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventHub - Home</title>
+<style>
+  /* Reset */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body, html { height:100%; font-family: Arial, sans-serif; }
+
+  /* Background */
+  body {
+    background: url('./home.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  body::after {
+    content:"";
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    z-index:0;
+    backdrop-filter: blur(2px);
+  }
+
+  /* Navbar */
+  nav {
+    position: relative;
+    z-index:1;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding:20px 50px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+  nav h1 { 
+    color:#fff; font-size:28px; font-weight:bold; letter-spacing:1px; 
+  }
+  nav ul { list-style:none; display:flex; gap:25px; }
+  nav ul li a {
+    color:#fff; text-decoration:none; padding:10px 18px; border-radius:8px;
+    font-weight:500; transition:0.3s;
+    background: rgba(255,255,255,0.1);
+  }
+  nav ul li a:hover { 
+    background: linear-gradient(90deg,#ff512f,#dd2476);
+    box-shadow: 0 4px 15px rgba(255,81,47,0.5);
+    transform: scale(1.05);
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    z-index:1;
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    padding:0 20px;
+  }
+  .hero h2 { font-size:50px; margin-bottom:20px; text-shadow:2px 2px 12px #000; }
+  .hero p { font-size:22px; margin-bottom:30px; text-shadow:1px 1px 8px #000; }
+  .hero a {
+    text-decoration:none;
+    padding:14px 30px;
+    background: linear-gradient(90deg,#ff512f,#dd2476);
+    color:#fff;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:18px;
+    transition:0.3s;
+  }
+  .hero a:hover { 
+    background: linear-gradient(90deg,#dd2476,#ff512f);
+    transform: scale(1.05);
+  }
+
+  /* Footer */
+  footer {
+    text-align:center;
+    padding:20px 0;
+    color:#fff;
+    background: rgba(0,0,0,0.7);
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.4);
+    font-size:14px;
+    letter-spacing:0.5px;
+    position: relative;
+    z-index:1;
+  }
+
+  footer a {
+    color:#ff512f;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+  }
+  footer a:hover {
+    text-decoration:underline;
+  }
+
+  /* Responsive */
+  @media(max-width:768px){
+    nav { flex-direction: column; gap:10px; padding:15px; }
+    nav ul { flex-direction: column; gap:15px; }
+    .hero h2 { font-size:36px; }
+    .hero p { font-size:18px; }
+    .hero a { font-size:16px; padding:12px 25px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <h1>Janish Event</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="signup.html">Signup</a></li>
+    
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero">
+  <div>
+    <h2>Welcome to Janish Event</h2>
+    <p>Discover, Register, and Enjoy Amazing Events Near You!</p>
+    <a href="signup.html">Explore Events</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 EventHub | Designed by Janish</p>
+</footer>
+
+</body>
+</html>

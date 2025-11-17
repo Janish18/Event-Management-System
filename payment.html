@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - EventHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body {
+  min-height:100vh;
+  background: url('./payment\ print.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display:flex; justify-content:center; align-items:center;
+  position:relative; padding:20px;
+}
+body::before {
+  content:""; position:absolute; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); z-index:0;
+}
+.payment-container {
+  background:#fff; border-radius:20px; padding:30px; width:400px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5); z-index:1;
+}
+.payment-container h2 { text-align:center; color:#ff512f; margin-bottom:20px; }
+.payment-container p { margin-bottom:10px; font-size:14px; }
+input { width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:8px; }
+button { width:100%; padding:12px; border:none; border-radius:12px; background: linear-gradient(90deg,#ff512f,#dd2476); color:#fff; font-weight:bold; cursor:pointer; transition:0.3s; }
+button:hover { transform:scale(1.05); }
+</style>
+</head>
+<body>
+
+<div class="payment-container">
+  <h2>Complete Payment</h2>
+  <p id="eventDetails"></p>
+
+  <form id="paymentForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <input type="text" id="card" placeholder="Card Number" required>
+    <button type="submit">Pay Now</button>
+  </form>
+</div>
+
+<script>
+// Load pending payment info
+const pending = JSON.parse(localStorage.getItem('pendingPayment'));
+if(pending){
+  document.getElementById('eventDetails').textContent =
+    `Event: ${pending.event} | Tickets: ${pending.tickets} | Total: $${pending.total}`;
+}else{
+  document.getElementById('eventDetails').textContent = "No event selected!";
+}
+
+// Handle payment
+document.getElementById('paymentForm').addEventListener('submit', e=>{
+  e.preventDefault();
+
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  const card = document.getElementById('card').value;
+
+  // Generate token
+  const token = 'EVT-' + Math.random().toString(36).substr(2,9).toUpperCase();
+
+  // Save to eventTokens for display page
+  let eventTokens = JSON.parse(localStorage.getItem('eventTokens')) || [];
+  eventTokens.push({
+    event: pending.event,
+    tickets: pending.tickets,
+    total: pending.total,
+    name, email, phone,
+    card: card.replace(/\d{12}(\d{4})/, "**** **** **** $1"), // mask card
+    payment: "Credit Card",
+    token: token
+  });
+  localStorage.setItem('eventTokens', JSON.stringify(eventTokens));
+
+  // Clear pending payment
+  localStorage.removeItem('pendingPayment');
+
+  // Show alert message
+  alert(`Payment Successful!\nEvent: ${pending.event}\nTickets: ${pending.tickets}\nTotal: $${pending.total}\nToken: ${token}`);
+});
+</script>
+
+</body>
+</html>

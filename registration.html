@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Registration - EventHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+/* Body & Background */
+body {
+  background: url('./registeration.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+body::before {
+  content:"";
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  z-index:0;
+}
+
+/* Advanced Navbar */
+.navbar {
+  position: sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding:15px 30px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+  transition: 0.3s;
+}
+.navbar h1 {
+  font-size:28px; color:#ff512f;
+  font-weight:700;
+}
+.navbar ul {
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+.navbar ul li a {
+  text-decoration:none;
+  color:#fff;
+  font-weight:600;
+  padding:8px 12px;
+  border-radius:8px;
+  transition: all 0.3s;
+}
+.navbar ul li a:hover {
+  background: rgba(255,81,47,0.8);
+  color:#fff;
+  transform: scale(1.05);
+}
+
+/* Hamburger Menu for Mobile */
+.nav-toggle {
+  display:none;
+  flex-direction: column;
+  cursor:pointer;
+  gap:5px;
+}
+.nav-toggle span {
+  width:25px;
+  height:3px;
+  background:#fff;
+  border-radius:2px;
+  transition: 0.3s;
+}
+
+/* Registration Form Container */
+.registration-container {
+  position: relative; 
+  z-index:1;
+  display:flex; justify-content:center; align-items:center;
+  flex:1;
+  padding:40px 20px;
+}
+.registration-box {
+  background: rgba(255,255,255,0.95);
+  padding:40px; border-radius:25px;
+  width:400px; max-width:90%;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.registration-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.registration-box h2 {
+  margin-bottom:25px; font-size:32px; text-align:center; color:#333;
+}
+.registration-box input, 
+.registration-box select {
+  width:100%; padding:12px 15px; margin:12px 0;
+  border-radius:12px; border:1px solid #ccc; font-size:16px;
+  transition: all 0.3s;
+}
+.registration-box input:focus, .registration-box select:focus {
+  border-color:#ff512f; box-shadow:0 0 8px rgba(255,81,47,0.5); outline:none;
+}
+.registration-box button {
+  width:100%; padding:14px; border:none; border-radius:15px;
+  background: linear-gradient(90deg,#ff512f,#dd2476);
+  color:#fff; font-size:18px; font-weight:bold; cursor:pointer; margin-top:18px;
+  transition: all 0.3s;
+}
+.registration-box button:hover {
+  background: linear-gradient(90deg,#dd2476,#ff512f); transform: scale(1.05);
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .navbar ul {
+    position: absolute;
+    top:60px;
+    right:0;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    width:200px;
+    padding:15px;
+    gap:10px;
+    display:none;
+  }
+  .navbar ul.show {
+    display:flex;
+  }
+  .nav-toggle {
+    display:flex;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <h1>Janish Event</h1>
+  <ul id="navMenu">
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="registration.html">Register</a></li>
+    <li><a href="tickets.html">My Tickets</a></li>
+    <li><a href="payment.html">Payment</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<!-- Registration Form -->
+<div class="registration-container">
+  <div class="registration-box">
+    <h2>Register for Event</h2>
+    <form id="eventForm">
+      <input type="text" id="username" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <select id="eventSelect" required>
+        <option value="" disabled selected>Select Event</option>
+        <option value="Wedding">Wedding</option>
+        <option value="Birthday">Birthday</option>
+        <option value="Food Festival">Food Festival</option>
+        <option value="DJ Party">DJ Party</option>
+        <option value="Music Concert">Music Concert</option>
+        <option value="Television Awards">Television Awards</option>
+      </select>
+      <input type="text" id="phone" placeholder="Phone Number" required>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+navToggle.addEventListener('click', () => {
+  navMenu.classList.toggle('show');
+});
+
+// Registration Form Submission
+document.getElementById('eventForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const username = document.getElementById('username').value;
+  const email = document.getElementById('email').value;
+  const event = document.getElementById('eventSelect').value;
+  const phone = document.getElementById('phone').value;
+
+  if(!username || !email || !event || !phone){
+    alert('Please fill all fields!');
+    return;
+  }
+
+  const registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+  registrations.push({ username, email, event, phone });
+  localStorage.setItem('registrations', JSON.stringify(registrations));
+
+  alert(`Thank you ${username}! You have registered for ${event}.`);
+  document.getElementById('eventForm').reset();
+
+  // Redirect to dashboard
+  window.location.href = 'dashboard.html';
+});
+</script>
+
+</body>
+</html>

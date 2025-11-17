@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticket Details - EventHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { min-height:100vh; background: url('./ticket registeration.jpg') no-repeat center center fixed; background-size: cover; position: relative; padding: 30px; color:#333; }
+body::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); z-index:0; }
+.container { position:relative; z-index:1; max-width:900px; margin:0 auto; background: rgba(255,255,255,0.95); border-radius:25px; padding:40px; box-shadow:0 15px 40px rgba(0,0,0,0.4); }
+h1 { text-align:center; margin-bottom:30px; color:#ff512f; }
+.ticket-card { background: #fff; border-radius:20px; padding:25px; margin-bottom:25px; box-shadow:0 8px 30px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s; }
+.ticket-card:hover { transform: translateY(-5px); box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+.ticket-card h2 { color:#dd2476; margin-bottom:10px; }
+.ticket-card p { font-size:16px; margin:6px 0; color:#555; }
+.ticket-card .token { font-weight:bold; color:#ff512f; font-size:18px; margin-top:10px; }
+.button-container { text-align:center; margin-top:20px; }
+.button-container button { padding:12px 25px; border:none; border-radius:12px; background: linear-gradient(90deg,#ff512f,#dd2476); color:#fff; font-weight:bold; cursor:pointer; transition: all 0.3s; }
+.button-container button:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>My Tickets & Payment Details</h1>
+
+  <div id="ticketContainer"></div>
+
+  <div class="button-container">
+    <button onclick="clearTickets()">Clear All Tickets</button>
+  </div>
+</div>
+
+<script>
+const tickets = JSON.parse(localStorage.getItem('eventTokens')) || [];
+const ticketContainer = document.getElementById('ticketContainer');
+
+if(tickets.length === 0){
+  ticketContainer.innerHTML = "<p style='text-align:center; font-size:18px; color:#ff512f;'>No tickets purchased yet!</p>";
+}
+
+tickets.forEach(ticket=>{
+  const card = document.createElement('div');
+  card.classList.add('ticket-card');
+  card.innerHTML = `
+    <h2>${ticket.event}</h2>
+    <p><strong>Tickets:</strong> ${ticket.tickets}</p>
+    <p><strong>Total Amount:</strong> $${ticket.total}</p>
+    <p><strong>Name:</strong> ${ticket.name}</p>
+    <p><strong>Email:</strong> ${ticket.email}</p>
+    <p><strong>Phone:</strong> ${ticket.phone}</p>
+    <p><strong>Card:</strong> ${ticket.card}</p>
+    <p><strong>Payment Mode:</strong> ${ticket.payment}</p>
+    <p class="token"><strong>Token:</strong> ${ticket.token}</p>
+  `;
+  ticketContainer.appendChild(card);
+});
+
+function clearTickets(){
+  if(confirm('Are you sure you want to clear all tickets?')){
+    localStorage.removeItem('eventTokens');
+    ticketContainer.innerHTML = "<p style='text-align:center; font-size:18px; color:#ff512f;'>No tickets purchased yet!</p>";
+  }
+}
+</script>
+
+</body>
+</html>

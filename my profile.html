@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Profile - EventHub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+/* Body & Background */
+body {
+  min-height: 100vh;
+  background: url('./profile.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+}
+body::before {
+  content:"";
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.6);
+  z-index:0;
+}
+
+/* Profile Card */
+.profile-container {
+  position: relative;
+  z-index:1;
+  background: #fff;
+  border-radius: 20px;
+  width: 450px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.profile-container:hover { transform: translateY(-5px); }
+
+/* Header Gradient */
+.profile-header {
+  background: linear-gradient(135deg,#ff512f,#dd2476);
+  padding: 40px 0 20px 0;
+  position: relative;
+}
+.profile-header img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  object-fit: cover;
+  position: absolute;
+  bottom: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Profile Body */
+.profile-body {
+  margin-top: 80px;
+  padding: 25px 30px 40px 30px;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  min-height: 350px; /* keep height stable */
+  justify-content: flex-start;
+}
+
+/* Display Section */
+#displayProfile, #editProfile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* User Info Card */
+.info-card {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+  width: 100%;
+}
+.info-card:hover { background: #ffe6e1; }
+.info-card span {
+  font-weight: 600;
+  width: 100px;
+  text-align: left;
+  color: #333;
+}
+.info-card p {
+  margin-left: 10px;
+  flex:1;
+  color:#555;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  margin-top: 15px;
+  border:none;
+  border-radius:12px;
+  background: linear-gradient(90deg,#ff512f,#dd2476);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  transition: all 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+/* Edit Section */
+#editProfile {
+  display: none;
+  margin-top: 20px;
+}
+#editProfile input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border:1px solid #ccc;
+}
+#editProfile input:focus { border-color:#ff512f; outline:none; box-shadow:0 0 8px rgba(255,81,47,0.5); }
+
+@media(max-width:500px){
+  .profile-container { width: 95%; }
+  .profile-header img { width: 120px; height:120px; bottom:-60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="profile-container">
+  <div class="profile-header">
+    <img src="./janish.jpeg" alt="Profile Picture" id="profilePic">
+  </div>
+
+  <div class="profile-body">
+    <!-- Display Profile Data -->
+    <div id="displayProfile">
+      <div class="info-card"><span>Name:</span><p id="userName"></p></div>
+      <div class="info-card"><span>Email:</span><p id="userEmail"></p></div>
+      <div class="info-card"><span>Phone:</span><p id="userPhone"></p></div>
+      <div class="info-card"><span>Address:</span><p id="userAddress"></p></div>
+      <div class="info-card"><span>Birthday:</span><p id="userBirthday"></p></div>
+    </div>
+
+    <!-- Edit Profile Form -->
+    <div id="editProfile">
+      <input type="text" id="editName" placeholder="Full Name">
+      <input type="email" id="editEmail" placeholder="Email">
+      <input type="text" id="editPhone" placeholder="Phone Number">
+      <input type="text" id="editAddress" placeholder="Address">
+      <input type="date" id="editBirthday" placeholder="Birthday">
+      <button id="saveBtn" type="button">Save Changes</button>
+    </div>
+
+    <button id="editBtn">Edit Profile</button>
+  </div>
+</div>
+
+<script>
+// Load profile from localStorage
+let profile = JSON.parse(localStorage.getItem('userProfile')) || {
+  name:'John Doe',
+  email:'johndoe@example.com',
+  phone:'+91 9876543210',
+  address:'123 Event Street, Mumbai',
+  birthday:'1990-01-01'
+};
+
+// Load profile into page
+function loadProfile() {
+  document.getElementById('userName').innerText = profile.name;
+  document.getElementById('userEmail').innerText = profile.email;
+  document.getElementById('userPhone').innerText = profile.phone;
+  document.getElementById('userAddress').innerText = profile.address;
+  document.getElementById('userBirthday').innerText = new Date(profile.birthday).toDateString();
+
+  document.getElementById('editName').value = profile.name;
+  document.getElementById('editEmail').value = profile.email;
+  document.getElementById('editPhone').value = profile.phone;
+  document.getElementById('editAddress').value = profile.address;
+  document.getElementById('editBirthday').value = profile.birthday;
+}
+
+// Toggle edit form without changing alignment
+document.getElementById('editBtn').addEventListener('click', function() {
+  const displaySection = document.getElementById('displayProfile');
+  const editSection = document.getElementById('editProfile');
+  if(editSection.style.display === 'none' || editSection.style.display === ''){
+    displaySection.style.display = 'none';
+    editSection.style.display = 'flex';
+    this.innerText = 'Cancel Edit';
+  } else {
+    displaySection.style.display = 'flex';
+    editSection.style.display = 'none';
+    this.innerText = 'Edit Profile';
+  }
+});
+
+// Save profile
+document.getElementById('saveBtn').addEventListener('click', function() {
+  profile.name = document.getElementById('editName').value;
+  profile.email = document.getElementById('editEmail').value;
+  profile.phone = document.getElementById('editPhone').value;
+  profile.address = document.getElementById('editAddress').value;
+  profile.birthday = document.getElementById('editBirthday').value;
+
+  localStorage.setItem('userProfile', JSON.stringify(profile));
+  loadProfile();
+  alert('Profile updated successfully!');
+  document.getElementById('editProfile').style.display = 'none';
+  document.getElementById('displayProfile').style.display = 'flex';
+  document.getElementById('editBtn').innerText = 'Edit Profile';
+});
+
+// Initial load
+loadProfile();
+</script>
+
+</body>
+</html>
